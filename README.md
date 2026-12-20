@@ -33,3 +33,11 @@ Push this folder to a repo, then Settings → Pages → Deploy from a branch →
 `app.js` morphs by blending those numbers. When the shape itself changes, the new one dissolves in.
 
 Once the site is public, treat the hash, the pieces and the ranges as frozen: changing them changes everyone's wallpaper.
+
+## License
+
+The code is licensed under the [GNU General Public License v3.0](LICENSE). Copyright (C) 2026 Nipun Haldar.
+
+The wallpapers are yours: use the ones you make however you like, including commercially.
+
+The [Geist](https://github.com/vercel/geist-font) font has its own license, the [SIL Open Font License 1.1](fonts/OFL.txt).
