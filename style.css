@@ -1,0 +1,63 @@
+@font-face { font-family: Geist; src: url("fonts/geist.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+:root { --ink: #fff; --ground: #0b0b0c; --edge: clamp(1.25rem, 3vw, 2.75rem); color-scheme: dark; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; background: #161618; }
+body { font: 450 1rem/1.4 Geist, system-ui, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; }
+#view { cursor: pointer; }
+#old { opacity: 0; pointer-events: none; }
+
+/* The canvas takes every click that isn't on a control. */
+main {
+  position: fixed; inset: auto 0 0; pointer-events: none;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem 3rem;
+  padding: 9rem max(var(--edge), env(safe-area-inset-right)) max(var(--edge), env(safe-area-inset-bottom)) max(var(--edge), env(safe-area-inset-left));
+  transition: color .5s;
+}
+main::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: .62;
+  background: linear-gradient(to top, var(--ground), transparent);
+}
+main > * { pointer-events: auto; }
+.who { flex: 1; min-width: 0; max-width: 60rem; }
+
+input[type="text"] {
+  display: block; width: 100%; padding: 0; border: 0; outline: 0; border-radius: 0; background: none;
+  font: 550 var(--size, 5.5rem)/1.12 Geist, system-ui, sans-serif; letter-spacing: -.045em;
+  color: inherit; caret-color: currentColor; text-overflow: ellipsis;
+}
+input::placeholder { color: inherit; opacity: .55; }
+input::selection { background: var(--ink); color: var(--ground); }
+input.fresh::selection { background: transparent; color: inherit; }
+.field { position: relative; }
+#ghost {
+  position: absolute; inset: 0; display: flex; align-items: center; pointer-events: none; overflow: hidden;
+  font: 550 var(--size, 5.5rem)/1.12 Geist, system-ui, sans-serif; letter-spacing: -.045em; white-space: pre;
+}
+#ghost[hidden] { display: none; }
+#ghost span { min-width: 0; overflow: hidden; visibility: hidden; }
+#ghost i { flex: none; width: max(2px, .03em); height: 1em; margin-left: .05em; background: currentColor; animation: blink 1.06s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+#about { margin-top: .35rem; min-height: 1.4em; }
+
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; white-space: nowrap; }
+.do { display: flex; margin: 0 -.75rem -.6rem 0; }
+.do button, #sizes button { min-height: 44px; padding: 0 .75rem; border-radius: 8px; transition: background-color .15s; }
+@media (hover: hover) { .do button:hover { background: color-mix(in srgb, currentColor 16%, transparent); } #sizes button:hover { background: color-mix(in srgb, var(--ground) 14%, transparent); } }
+button:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+button:disabled { opacity: .55; cursor: default; }
+
+#sizes {
+  position: fixed; inset: auto max(var(--edge), env(safe-area-inset-right)) calc(max(var(--edge), env(safe-area-inset-bottom)) + 44px) auto;
+  padding: .3rem; border: 0; border-radius: 12px; background: var(--ink); color: var(--ground);
+}
+#sizes button { display: block; width: 100%; min-width: 8rem; text-align: left; }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+noscript { position: fixed; inset: 0; display: grid; place-items: center; padding: 2rem; text-align: center; }
+
+@media (max-width: 800px) {
+  main { flex-direction: column; align-items: stretch; }
+  .do { margin: 0 -.75rem; justify-content: space-between; }
+}

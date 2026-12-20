@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Namesake: every name has a wallpaper</title>
+<meta name="description" content="Type your name. Every letter reshapes it, and the same name always makes the same wallpaper. Free, 5K.">
+<link rel="canonical" href="https://nipun24.github.io/namesake/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nipun24.github.io/namesake/">
+<meta property="og:title" content="Every name has a wallpaper. What's yours?">
+<meta property="og:description" content="Every letter reshapes it. The same name always makes the same wallpaper.">
+<meta property="og:image" content="https://nipun24.github.io/namesake/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#161618">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view" aria-hidden="true"></canvas>
+<canvas id="old" aria-hidden="true"></canvas>
+
+<main id="ui">
+  <h1 class="sr">Namesake: every name has a wallpaper</h1>
+  <div class="who">
+    <div class="field">
+      <input id="name" type="text" maxlength="40" placeholder="Type your name" aria-label="Your name" aria-describedby="about" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
+      <div id="ghost" aria-hidden="true"><span></span><i></i></div>
+    </div>
+    <p id="about" aria-live="polite"></p>
+  </div>
+  <div class="do">
+    <button id="shuffle" type="button">Shuffle</button>
+    <button id="share" type="button">Share</button>
+    <button id="save" type="button" popovertarget="sizes">Save</button>
+  </div>
+</main>
+
+<div id="sizes" popover>
+  <button type="button" data-w="1320" data-h="2868">Phone</button>
+  <button type="button" data-w="5120" data-h="2880">Desktop</button>
+  <button type="button" data-w="1080" data-h="1350" data-post>Post</button>
+</div>
+<noscript>Namesake draws wallpapers with JavaScript and WebGL. Turn JavaScript on to use it.</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>
